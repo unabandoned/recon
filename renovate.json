@@ -1,5 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>unabandoned/renovate-config"],
+  "extends": ["github>unabandoned/renovate-config", "customManagers:githubActionsVersions"],
   "forkProcessing": "enabled"
 }

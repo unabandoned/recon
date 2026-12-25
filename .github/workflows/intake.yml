@@ -39,6 +39,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # renovate: datasource=pypi depName=pyyaml
+  PYYAML_VERSION: 6.0.5
+
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -87,7 +91,7 @@ jobs:
           RECON_INVENTORY: ${{ steps.inv.outputs.path }}
           RECON_ABANDONMENT_DAYS: ${{ inputs.abandonment-days }}
         run: |
-          python -m pip install --quiet pyyaml
+          python -m pip install --quiet "pyyaml==$PYYAML_VERSION"
           mkdir -p .data/reports
           # `intake` exits non-zero when the audit failed its own checks. The
           # report is still written, and it is the thing worth keeping, so the
